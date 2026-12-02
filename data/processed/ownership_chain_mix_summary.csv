@@ -1,0 +1,8 @@
+profit_status,chain_group,facilities,share,group_rank
+For-profit,DaVita,2799,0.41738741425589027,0
+For-profit,Fresenius,2674,0.3987473903966597,1
+For-profit,Other chains,778,0.11601550849985089,2
+For-profit,Independent,455,0.06784968684759916,3
+Non-profit,Fresenius,27,0.03443877551020408,1
+Non-profit,Other chains,470,0.5994897959183674,2
+Non-profit,Independent,287,0.36607142857142855,3
