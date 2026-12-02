@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "layer": [{"mark": {"type": "bar"}, "encoding": {"color": {"field": "chain_group", "legend": {"direction": "horizontal", "orient": "top", "symbolType": "square", "title": "Chain affiliation"}, "sort": ["DaVita", "Fresenius", "Other chains", "Independent"], "type": "nominal"}, "order": {"field": "group_rank", "type": "ordinal"}, "tooltip": [{"field": "profit_status", "title": "Tax status", "type": "nominal"}, {"field": "chain_group", "title": "Chain affiliation", "type": "nominal"}, {"field": "facilities", "format": ",d", "title": "Facilities", "type": "quantitative"}, {"field": "share", "format": ".1%", "title": "Share of sector", "type": "quantitative"}], "x": {"axis": {"format": "%", "grid": false, "values": [0, 0.2, 0.4, 0.6, 0.8, 1.0]}, "field": "share", "stack": "normalize", "title": "Share of facilities in sector", "type": "quantitative"}, "y": {"axis": {"domain": false, "labelFontSize": 13, "labelPadding": 10, "ticks": false}, "field": "profit_status", "sort": ["For-profit", "Non-profit"], "title": null, "type": "nominal"}}}, {"mark": {"type": "text"}, "encoding": {"order": {"field": "group_rank", "type": "ordinal"}, "text": {"field": "share", "format": ".0%", "type": "quantitative"}, "x": {"bandPosition": 0.5, "field": "share", "stack": "normalize", "type": "quantitative"}, "y": {"axis": {"domain": false, "labelFontSize": 13, "labelPadding": 10, "ticks": false}, "field": "profit_status", "sort": ["For-profit", "Non-profit"], "title": null, "type": "nominal"}}}], "data": {"name": "data-f2679a91c55fc5de7d0a659d070a7451"}, "height": 200, "title": {"text": "For-profit dialysis is dominated by two chains"}, "width": 800, "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-f2679a91c55fc5de7d0a659d070a7451": [{"profit_status": "For-profit", "chain_group": "DaVita", "facilities": 2799, "share": 0.41738741425589027, "group_rank": 0}, {"profit_status": "For-profit", "chain_group": "Fresenius", "facilities": 2674, "share": 0.3987473903966597, "group_rank": 1}, {"profit_status": "For-profit", "chain_group": "Other chains", "facilities": 778, "share": 0.11601550849985089, "group_rank": 2}, {"profit_status": "For-profit", "chain_group": "Independent", "facilities": 455, "share": 0.06784968684759916, "group_rank": 3}, {"profit_status": "Non-profit", "chain_group": "Fresenius", "facilities": 27, "share": 0.03443877551020408, "group_rank": 1}, {"profit_status": "Non-profit", "chain_group": "Other chains", "facilities": 470, "share": 0.5994897959183674, "group_rank": 2}, {"profit_status": "Non-profit", "chain_group": "Independent", "facilities": 287, "share": 0.36607142857142855, "group_rank": 3}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>
