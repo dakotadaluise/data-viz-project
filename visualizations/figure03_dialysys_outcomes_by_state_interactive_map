@@ -1,0 +1,55 @@
+# Graph 3
+# Interactive map of dialysis outcomes by state
+
+import us
+from vega_datasets import data
+
+# Outcomes
+metrics = {
+    'Mortality': 'mortality_rate_facility',
+    'Hospitalization': 'hospitalization_rate_facility',
+    'Readmission': 'readmission_rate_facility',
+    'Transplant Waitlist': 'percentage_of_prevalent_patients_waitlisted_for_kidney_transplant'
+}
+
+# Calculate state medians (states will be gray if fewer than 10 facilities)
+df_map = df_all_rows.copy()
+df_map[list(metrics.values())] = df_map[list(metrics.values())].apply(pd.to_numeric, errors='coerce')
+
+medians = df_map.groupby('state')[list(metrics.values())].median()
+counts = df_map.groupby('state')[list(metrics.values())].count()
+medians = medians.where(counts >= 10).reset_index()
+medians['id'] = medians['state'].apply(lambda x: int(us.states.lookup(x).fips) if us.states.lookup(x) else None)
+medians = medians.rename(columns={v: k for k, v in metrics.items()})
+
+# Adding a dropdown
+metric = alt.param(name='metric', value='Mortality',
+                   bind=alt.binding_select(options=list(metrics), name='Outcome: '))
+
+# Color explanations
+guide = alt.Chart(pd.DataFrame({'x': [0]})).mark_text(
+    fontSize=13, align='left'
+).encode(
+    text=alt.value('Lighter blue = Better  |  Gray = Fewer than 10 facilities with data')
+).properties(width=700, height=25)
+
+# Making the map
+states = alt.topo_feature(data.us_10m.url, 'states')
+base = alt.Chart(states).mark_geoshape(fill='lightgray', stroke='white')
+
+colored = alt.Chart(states).mark_geoshape(stroke='white').transform_lookup(
+    lookup='id', from_=alt.LookupData(medians, 'id', list(metrics) + ['state'])
+).transform_calculate(
+    value='datum[metric]',
+    color_value="metric == 'Transplant Waitlist' ? -datum[metric] : datum[metric]"
+).transform_filter('isValid(datum.value)').encode(
+    color=alt.Color('color_value:Q', scale=alt.Scale(scheme='blues'),
+                    legend=alt.Legend(title='State Median', labelExpr="abs(datum.value)")),
+    tooltip=['state:N', alt.Tooltip('value:Q', title='Median', format='.2f')]
+)
+
+map_chart = (base + colored).add_params(metric).project(
+    type='albersUsa'
+).properties(title='Dialysis Outcomes by State', width=700, height=450)
+
+display(alt.vconcat(guide, map_chart))
