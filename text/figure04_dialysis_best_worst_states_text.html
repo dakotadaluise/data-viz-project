@@ -1,0 +1,9 @@
+<h4>How to read this figure</h4>
+<p>Each state appears twice: the left bar is its weighted median <b>hospitalization</b> rate and the right bar is its weighted median <b>mortality</b> rate. States are the 10 lowest and 10 highest on hospitalization. Hover a bar to see the raw state median, the number of facilities behind it, and the state's rank on both outcomes.</p>
+<h4>Why hospitalization here?</h4>
+<p>Figures 1-3 compare mortality by ownership. Figures 4-5 turn to hospitalization, another key outcome in the data, to look at geography. Showing mortality beside it lets us check whether the state-level picture is the same for both outcomes.</p>
+<h4>What the comparison shows</h4>
+<p>The two outcomes are not tightly linked at the state level: across all 50 states the weighted hospitalization and mortality rates have a correlation of only r = 0.08. The 10 best hospitalization states average a weighted mortality rate of 20.6, and the 10 worst average 20.8, nearly the same. A state that looks good on one outcome is not necessarily good on the other. This is descriptive and does not adjust for patient mix.</p>
+<h4>How the weighting works</h4>
+<p>A state median based on only a few facilities is noisy, so each state's median is blended with the facility-weighted national average: weighted rate = w &times; state median + (1 &minus; w) &times; national average, where w = n / (n + k). States with many facilities keep essentially their own median (for example, Florida w = 0.99); states with few are pulled toward the average (Alaska, n = 7, w = 0.57). k is estimated from the data separately for each outcome (k = 5.3 for hospitalization, 9.2 for mortality). The dotted line is the national average weighted by each state's number of rated facilities.</p>
+<p><b>Note on Florida:</b> the weighted hospitalization rate shown here (172.8) differs slightly from the raw state median used in Figure 5 (173.1); the tooltip shows both.</p>
