@@ -29,11 +29,11 @@
             <p>
                 In 2023, there were 7,830 Medicare-certified dialysis facilities in 
                 the United States, serving over 500,000 patients with end-stage renal 
-                disease. Research has consistently linked for-profit ownership to worse 
-                patient outcomes. This includes a 2023 study that found that nearly 
-                two-thirds of the elevated mortality risk at for-profit facilities 
-                could be explained by reduced access to kidney transplants (Ku et al., 
-                2023).
+                disease. Research has linked for-profit ownership to worse 
+                patient outcomes. This includes a 2023 study of children with kidney 
+                failure that found that nearly two-thirds of the elevated mortality 
+                risk at for-profit facilities could be explained by reduced access to 
+                kidney transplants (Ku et al., 2023).
             </p>
 
             <p>
@@ -45,11 +45,10 @@
             </p>
 
             <p>
-                Building on this 
-                research, our project examines whether outcome gaps between for-profit and 
-                non-profit facilities persist within independent and chain-owned 
-                facilities separately, and whether geographic location explains more 
-                variation in outcomes than ownership structure does. Understanding 
+                Building on this research, our project examines whether outcome gaps 
+                between for-profit and non-profit facilities persist within independent 
+                and chain-owned facilities separately, and how geographic differences 
+                in outcomes compare with differences by ownership structure. Understanding 
                 these relationships is important because identifying the factors 
                 associated with poorer dialysis outcomes could help policymakers, 
                 healthcare providers, and patients make more informed decisions about 
@@ -61,31 +60,47 @@
             <h2>Data Introduction</h2>
 
             <p>
-                Our data comes from the Centers for Medicare & Medicaid Services (CMS) 
+                Our data comes from the Centers for Medicare &amp; Medicaid Services (CMS) 
                 Provider Data Catalog (<a href="https://data.cms.gov/provider-data/dataset/23ew-n7w9">https://data.cms.gov/provider-data/dataset/23ew-n7w9</a>). 
                 It is a comprehensive list of dialysis facilities registered with Medicare, 
-                and the raw data contains 7490 rows (each being one facility) and 142 columns. 
-                After trimming, the data contains 26 columns, with features falling into four 
-                main groups:
+                and the raw data contains 7,490 rows (each being one facility) and 142 columns.
+                The national facility count mentioned in the introduction provides background
+                context, while our analysis is based on the 7,490 facilities in our downloaded
+                dataset. After trimming, the data contains 26 columns, with features falling 
+                into four main groups:
             </p>
 
             <ul>
                 <li>
-                    <strong>Identification and location:</strong> The network, facility_name, state, and zip_code features identify each facility and can be used to create geospatial visualizations. There’s a hierarchical relationship between the state and zip code features.
+                    <strong>Identification and location:</strong> The dialysis network, facility name, state, and ZIP code identify each facility and can be used to create geospatial visualizations. There’s a hierarchical relationship between the state and ZIP code features.
                 </li>
 
                 <li>
-                    <strong>Ownership and structure:</strong> The profit_or_non_profit and chain_organization features describe who runs the facility and how they are structured. The certification_date feature can be used to determine years in operation.
+                    <strong>Ownership and structure:</strong> For-profit or non-profit status and chain affiliation describe who runs the facility and how they are structured. The certification date can be used to determine years in operation.
                 </li>
 
                 <li>
-                    <strong>Capacity and services:</strong> The number_of_patients_included_in_survival_summary and #_of_dialysis_stations features are the main indicators of the size of the facility. The late_shift and three different offers_[service] columns (in-center hemodialysis, peritoneal dialysis, and home hemodialysis training) describe the availability of care and treatment options.
+                    <strong>Capacity and services:</strong> The number of patients included in the survival summary and the number of dialysis stations are the main indicators of the size of the facility. The availability of late-shift treatment and three different dialysis services (in-center hemodialysis, peritoneal dialysis, and home hemodialysis training) describe the availability of care and treatment options.
                 </li>
 
                 <li>
-                    <strong>Quality and outcomes:</strong> All of these features are numeric, and they make up the bulk of the columns. There are outcome measures such as rates for mortality, hospitalization, readmission, and transfusion, as well as the standardized ED visit ratio and standardized infection ratio. Process and clinical-care measures for each facility are covered by fistula rate and five percentage-based features on patients with the following: long-term catheter use, hypercalcemia, adequate Kt/V dialysis for hemodialysis and peritoneal dialysis (separately), and waitlisted status for a kidney transplant. Fistula rate and long-term catheter use should have a negative correlation, as patients typically use only one access type at a time. Finally, the five_star feature is a rating from CMS that summarizes each facility’s quality measures. In this way, it is somewhat duplicating the outcome measure columns—however, it is missing for facilities with not enough data and is a rather vague summary, so it may be best used as a supplementary feature rather than an independent predictor of quality.
+                    <strong>Quality and outcomes:</strong> All of these features are numeric, and they make up the bulk of the columns. There are outcome measures such as rates for mortality, hospitalization, readmission, and transfusion, as well as the standardized emergency department visit ratio and standardized infection ratio. Process and clinical-care measures for each facility are covered by fistula rate and five percentage-based features on patients with the following: long-term catheter use, hypercalcemia (elevated calcium levels), adequate Kt/V dialysis for hemodialysis and peritoneal dialysis (a measure of dialysis adequacy), and waitlisted status for a kidney transplant. Fistula rate and long-term catheter use should have a negative correlation, as patients typically use only one access type at a time. Finally, the CMS five-star rating summarizes each facility’s quality measures. In this way, it is somewhat duplicating the outcome measure columns—however, it is missing for facilities with not enough data and is a rather vague summary, so it may be best used as a supplementary feature rather than an independent predictor of quality.
                 </li>
             </ul>
+
+            <h4>Understanding the outcome measures</h4>
+
+            <p>
+                Mortality and hospitalization rates measure deaths and hospitalizations
+                per 100 patient-years, respectively. Patient-years account for the amount
+                of time patients are observed. Readmission rates measure the percentage
+                of hospital discharges followed by an unplanned readmission within
+                the measure's follow-up period. Transplant waitlist rates measure the
+                percentage of prevalent patients on the kidney transplant waiting list.
+                Lower mortality, hospitalization, and readmission rates are considered
+                more favorable, while higher transplant waitlist rates are treated as
+                more favorable for our geographic comparisons.
+            </p>
 
             <p>
                 The raw data contained many duplicate columns for each outcome measure 
@@ -101,15 +116,21 @@
             <h2>References</h2>
 
             <p>
-                Ku, E., McCulloch, C. E., Bicki, A., Lin, F., Lopez, I., Furth, S. L., Warady, B. A., Grimes, B. A., & Amaral, S. (2023). Association Between Dialysis Facility Ownership and Mortality Risk in Children With Kidney Failure. JAMA pediatrics, 177(10), 1065–1072.
+                Ku, E., McCulloch, C. E., Bicki, A., Lin, F., Lopez, I., Furth, S. L., Warady, B. A., Grimes, B. A., &amp; Amaral, S. (2023). Association Between Dialysis Facility Ownership and Mortality Risk in Children With Kidney Failure. JAMA pediatrics, 177(10), 1065–1072.
                 <br>
                 <a href="https://doi.org/10.1001/jamapediatrics.2023.3414">https://doi.org/10.1001/jamapediatrics.2023.3414</a>
             </p>
 
             <p>
-                Segal, I., Bui, T., Liu, Y., & Callison, K. (2026). Facility Acquisition and Care Quality in the U.S. Dialysis Industry. Journal for healthcare quality : official publication of the National Association for Healthcare Quality, 48(2), e0502.
+                Segal, I., Bui, T., Liu, Y., &amp; Callison, K. (2026). Facility Acquisition and Care Quality in the U.S. Dialysis Industry. Journal for healthcare quality : official publication of the National Association for Healthcare Quality, 48(2), e0502.
                 <br>
                 <a href="https://doi.org/10.1097/JHQ.0000000000000502">https://doi.org/10.1097/JHQ.0000000000000502</a>
+            </p>
+
+            <p>
+                Centers for Medicare &amp; Medicaid Services. Dialysis Facility Data Dictionary.
+                <br>
+                <a href="https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/dialysis/DF_Data_Dictionary.pdf">CMS Dialysis Facility Data Dictionary</a>
             </p>
         </section>
 

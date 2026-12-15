@@ -43,6 +43,8 @@
             <h4>What the comparison shows</h4>
             <p>The for-profit dialysis sector is dominated by DaVita (42%) and Fresenius (40%), while nonprofit facilities are more commonly affiliated with smaller chains (60%) or operate independently (37%). Independent for-profit facilities have higher median mortality and hospitalization rates than the other for-profit chain categories. The tooltip adds outcome information without cluttering the chart and links the composition shown here to the outcomes compared in Figures 2 and 3.</p>
 
+            <p>Because DaVita and Fresenius account for approximately 82% of for-profit facilities, comparisons based only on tax status may also reflect differences in chain affiliation. Figure 2 examines this distinction by comparing independent and chain-owned facilities separately, although it does not isolate the two major chains individually.</p>
+
         </section>
 
         <!-- Figure 2 -->
@@ -52,7 +54,7 @@
 
             <p class="interaction">Interaction: Use the radio buttons to switch between mortality and hospitalization rates.</p>
 
-            <iframe src="figures/figure_outcomes_by_owner_type_violin.html" width="1000" height="550"></iframe>
+            <iframe src="figures/figure_outcomes_by_owner_type_violin.html" width="1000" height="600"></iframe>
 
             <h4>How to read this figure</h4>
             <p>A narrow black bar inside each violin marks the interquartile range, and a dot and number label mark the median, so readers can still compare typical values directly. A radio button lets users switch between mortality and hospitalization rate, so they can check whether the same pattern holds for both outcomes. The same control appears in Figure 3.</p>
@@ -64,9 +66,9 @@
             <p>The four groups combine two attributes: independent vs. chain-owned and for-profit vs. nonprofit. The two independent groups sit next to each other, as do the two chain groups, so the main comparison is between neighboring violins and the larger gap in the independent pair is easier to spot. Color encodes tax status, which repeats information from the labels on purpose to make the pairings easier to see.</p>
 
             <h4>What the comparison shows</h4>
-            <p>For mortality, independent for-profit facilities have a median rate of 24.1 compared to 19.4 for independent nonprofit facilities. Among chain-owned facilities, this gap is much smaller (21.3 vs. 21.0). A similar pattern is seen for hospitalization, where the independent groups have a larger gap (156.25 vs. 134.2) than the chain-owned groups (142.1 vs. 133.8). This suggests that the relationship between tax status and patient outcomes may differ depending on chain affiliation.</p>
+            <p>For mortality, independent for-profit facilities have a median rate of 24.1 compared to 19.4 for independent nonprofit facilities. Among chain-owned facilities, this gap is much smaller (21.3 vs. 21.0). A similar pattern is seen for hospitalization, where the independent groups have a larger gap (156.25 vs. 134.2) than the chain-owned groups (142.1 vs. 133.8). This suggests that the relationship between tax status and patient outcomes may differ depending on chain affiliation. Both outcomes are measured per 100 patient-years.</p>
 
-            <p><b>Note on facility counts:</b> The group sizes are very unequal, with substantially more chain-owned for-profit facilities than independent nonprofit facilities. These comparisons are descriptive and do not adjust for patient mix.</p>
+            <p><b>Note on facility counts:</b> The group sizes are very unequal, with substantially more chain-owned for-profit facilities than independent nonprofit facilities. For mortality, the counts are 216 independent nonprofits, 368 independent for-profits, 472 chain nonprofits, and 6,111 chain for-profits. For hospitalization, the corresponding counts are 225, 380, 467, and 6,140. These comparisons are descriptive and do not adjust for patient mix.</p>
 
         </section>
 
@@ -77,7 +79,7 @@
 
             <p class="interaction">Interaction: Switch between mortality and hospitalization rates, select a region to highlight its states, and hover over a dot to see the median rate.</p>
 
-            <iframe src="figures/figure_state_ownership_outcomes_dumbbell.html" width="1000" height="650"></iframe>
+            <iframe src="figures/figure_state_ownership_outcomes_dumbbell.html" width="1000" height="730"></iframe>
 
             <h4>How to read this figure</h4>
             <p>Circle marks show the for-profit and nonprofit medians for each state. The length of the connecting line is the tax-status gap, so users can compare differences without reading exact numbers. States are sorted by the higher of their two medians, which turns the chart into a ranking. The connecting lines are a neutral gray so the dots stand out, and the dot colors match Figure 2.</p>
@@ -91,7 +93,9 @@
             <h4>What the comparison shows</h4>
             <p>For mortality, Alabama and Iowa have some of the largest differences between for-profit and nonprofit facilities, while California and Massachusetts have very small differences. For hospitalization, Maryland and Iowa have large gaps, with higher rates among for-profit facilities, while Ohio shows the opposite pattern. These differences suggest that the relationship between tax status and patient outcomes is not consistent across states or outcome measures. The geographic variation is explored further in Figures 4-6.</p>
 
-            <p><b>Note on facility counts:</b> Only states with at least 10 rated facilities of each type are shown, to keep any median from resting on a few facilities. This leaves 25 states for each outcome.</p>
+            <p><b>Note on facility counts:</b> Only states with at least 10 rated facilities of each type are shown, to keep any median from resting on a few facilities. This leaves 25 states for each outcome. Unlike Figure 6, which calculates an overall state median, this figure requires at least 10 reporting facilities in each ownership category to support the comparison.</p>
+
+            <p>These comparisons are descriptive and do not directly quantify how much variation in outcomes is explained by geography versus ownership.</p>
 
         </section>
 
@@ -108,7 +112,7 @@
             <p>Each state appears twice: the left bar is its weighted median <b>hospitalization</b> rate and the right bar is its weighted median <b>mortality</b> rate. States are the 10 lowest and 10 highest on hospitalization. Hover a bar to see the raw state median, the number of facilities behind it, and the state's rank on both outcomes.</p>
 
             <h4>Why hospitalization here?</h4>
-            <p>Figures 1-3 compare mortality by ownership. Figures 4-5 turn to hospitalization, another key outcome in the data, to look at geography. Showing mortality beside it lets us check whether the state-level picture is the same for both outcomes.</p>
+            <p>Figures 1-3 compare mortality and hospitalization by ownership. Figures 4-5 turn to hospitalization, another key outcome in the data, to look at geography. Showing mortality beside it lets us check whether the state-level picture is the same for both outcomes.</p>
 
             <h4>What the comparison shows</h4>
             <p>The two outcomes are not tightly linked at the state level: across all 50 states the weighted hospitalization and mortality rates have a correlation of only r = 0.08. The 10 best hospitalization states average a weighted mortality rate of 20.6, and the 10 worst average 20.8, nearly the same. A state that looks good on one outcome is not necessarily good on the other. This is descriptive and does not adjust for patient mix.</p>
@@ -130,7 +134,7 @@
             <iframe src="figures/figure05_dialysis_state_scatter_interactive.html" width="1000" height="750"></iframe>
 
             <h4>Why facilities per 100,000 residents?</h4>
-            <p>The first version plotted the raw number of facilities, which mostly tracks state size: big states have more facilities and more hospitalizations to count. Across the 50 states and DC the raw count has a correlation of r = 0.42 with the median hospitalization rate. Once the count is divided by population, that falls to r = 0.21, a weak relationship. Adding the five territories (very small populations, so a handful of facilities means a high per-capita rate) pushes it to r = -0.22, so the direction is not stable. Facility supply per capita is not a strong predictor of a state's hospitalization rate in this data. Population is the 2020 Census resident count.</p>
+            <p>The first version plotted the raw number of facilities, which mostly tracks state size: big states generally have more facilities. Across the 50 states and DC the raw count has a correlation of r = 0.42 with the median hospitalization rate. Once the count is divided by population, that falls to r = 0.21, a weak relationship. Adding the five territories (very small populations, so a handful of facilities means a high per-capita rate) pushes it to r = -0.22, so the direction is not stable. Facility supply per capita is not a strong predictor of a state's hospitalization rate in this data. Population is the 2020 Census resident count.</p>
 
             <h4>Ownership mix</h4>
             <p>Overall, 90% of facilities are for-profit, and the state share ranges from 12% to 100%. Among the 50 states and DC, states with a larger for-profit share tend to have somewhat higher median hospitalization (r = 0.26). This is descriptive: it does not adjust for patients or other state differences. Select a region or drag a box on the chart to see how the mix changes.</p>
@@ -147,12 +151,12 @@
 
             <h3>Figure 6: Dialysis Outcomes by State</h3>
 
-            <p class="interaction">Interaction: Use the dropdown to select an outcome and hover over a colored state to see its median rate.</p>
+            <p class="interaction">Interaction: Use the dropdown to select an outcome and hover over a colored state to see its median rate and number of reporting facilities.</p>
 
-            <iframe src="figures/dialysis_map.html" width="1000" height="600"></iframe>
+            <iframe src="figures/dialysis_map.html" width="100%" height="700"></iframe>
 
             <h4>How to read this figure</h4>
-            <p>Each state is colored according to its median dialysis outcome. Lighter red represents better outcomes, while darker red represents worse outcomes. Use the dropdown to switch between mortality, hospitalization, readmission, and transplant waitlist rates. Hover over a colored state to see its median for the selected outcome.</p>
+            <p>Each state is colored according to its median dialysis outcome. Lighter red represents better outcomes, while darker red represents worse outcomes for the selected measure. Use the dropdown to switch between mortality, hospitalization, readmission, and transplant waitlist rates. Hover over a colored state to see its median for the selected outcome and the number of facilities reporting that measure.</p>
 
             <h4>Why compare multiple outcomes?</h4>
             <p>Figures 1-3 examine outcomes by ownership and chain affiliation, while Figures 4-5 explore state-level differences in mortality and hospitalization. This map expands the geographic comparison to include readmission and transplant waitlist rates, allowing us to examine whether states perform consistently across different measures of dialysis facility quality.</p>
@@ -161,12 +165,14 @@
             <p>Several Southern states, including Arkansas and Alabama, have relatively high median mortality rates, while several Northeastern states have lower mortality rates. Western states such as Idaho and Utah have relatively low hospitalization and readmission rates. Northeastern states, particularly Massachusetts, Rhode Island, and New Hampshire, have relatively high transplant waitlist rates.</p>
 
             <h4>What the comparison shows</h4>
-            <p>A state that performs well on one outcome does not necessarily perform well on another. For example, Massachusetts has a relatively low median mortality rate of 18.8 and a high transplant waitlist rate of 36.2%, despite having a relatively high hospitalization rate of 155.4. These differences suggest that evaluating dialysis facility quality using a single outcome may overlook important geographic differences in patient care.</p>
+            <p>A state that performs well on one outcome does not necessarily perform well on another. For example, Massachusetts has a relatively low median mortality rate of 18.8 deaths per 100 patient-years and a high transplant waitlist rate of 36.2%, despite having a relatively high hospitalization rate of 155.4 per 100 patient-years. These differences suggest that evaluating dialysis facility quality using a single outcome may overlook important geographic differences in patient care.</p>
 
             <h4>How state medians are calculated</h4>
-            <p>Each state's median is calculated using facilities with available data for the selected outcome. States with fewer than 10 reporting facilities are shown in gray to avoid displaying medians based on very small samples. The states shown in gray may change depending on the selected outcome. Unlike Figure 4, this map uses raw state medians rather than weighted rates. These comparisons are descriptive and do not adjust for patient mix or other state-level differences.</p>
+            <p>Each state's median is calculated using facilities with available data for the selected outcome. States with fewer than 10 reporting facilities are shown in gray to avoid displaying medians based on very small samples. The states shown in gray may change depending on the selected outcome. Unlike Figure 3, which requires at least 10 reporting facilities per ownership category, this map requires at least 10 facilities in total per outcome. Unlike Figure 4, this map uses raw state medians rather than weighted rates. These comparisons are descriptive and do not adjust for patient mix or other state-level differences.</p>
 
-            <p><b>Note on transplant waitlist rates:</b> Unlike mortality, hospitalization, and readmission, a higher transplant waitlist rate is treated as a more favorable outcome. The color scale is reversed for this measure so that darker red consistently represents less favorable outcomes. The color scale adjusts to the range of each selected outcome.</p>
+            <p><b>Note on measurement units:</b> Mortality and hospitalization are measured per 100 patient-years, readmission is measured as a percentage of hospital discharges, and transplant waitlisting is measured as a percentage of prevalent patients.</p>
+
+            <p><b>Note on transplant waitlist rates:</b> Unlike mortality, hospitalization, and readmission, a higher transplant waitlist rate is treated as a more favorable outcome. The color scale is reversed for this measure so that darker red consistently represents less favorable outcomes. The color scale adjusts to the range of each selected outcome, so the same shade does not represent the same numerical value across different outcomes.</p>
 
         </section>
 
